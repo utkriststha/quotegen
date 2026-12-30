@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quotegen"
+version = "0.1.0"
+description = "Generate portrait quote videos with optional TikTok and YouTube uploads"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "requests>=2.32,<3",
+    "python-dotenv>=1,<2",
+    "Pillow>=9.5,<10",
+    "numpy>=1.24,<2",
+    "scipy>=1.10,<2",
+    "nltk>=3.9,<4",
+    "rake-nltk>=1.0.6,<2",
+    "moviepy==1.0.3",
+    "google-api-python-client>=2,<3",
+    "google-auth>=2,<3",
+    "google-auth-oauthlib>=1,<2",
+]
+
+[project.scripts]
+quotegen = "quotegen.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["quotegen*"]
